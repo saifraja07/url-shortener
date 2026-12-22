@@ -1,0 +1,3 @@
+# Copy to .dev.vars for local-only secrets. Never commit .dev.vars.
+# Direct (non-pooled) Neon connection string, used only by drizzle-kit migrations:
+DATABASE_URL_MIGRATIONS=postgresql://user:password@host/dbname?sslmode=require

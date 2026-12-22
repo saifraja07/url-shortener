@@ -1,0 +1,69 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "url-shortener-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    "APP_ENV": "development",
+    "WEB_ORIGIN": "http://localhost:5173",
+    "SHORT_URL_BASE": "http://localhost:8787",
+  },
+  // Rate-limit bindings are not inherited by `env.*`, so each environment declares its own.
+  // `period` must be 10 or 60 and must match RATE_LIMIT_PERIOD_SECONDS in src/config.
+  "ratelimits": [
+    {
+      "name": "WRITE_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 20, "period": 60 },
+    },
+    {
+      "name": "READ_RATE_LIMITER",
+      "namespace_id": "1002",
+      "simple": { "limit": 120, "period": 60 },
+    },
+    {
+      "name": "AUTH_RATE_LIMITER",
+      "namespace_id": "1003",
+      "simple": { "limit": 10, "period": 60 },
+    },
+  ],
+  // Hyperdrive config IDs are created with: wrangler hyperdrive create <name> --connection-string=<neon-direct-url>
+  // For local dev, wrangler uses the localConnectionString instead of the remote id.
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "00000000000000000000000000000000",
+      "localConnectionString": "postgresql://postgres:postgres@localhost:5432/url_shortener",
+    },
+  ],
+  "env": {
+    "production": {
+      "name": "url-shortener-api-production",
+      "vars": {
+        "APP_ENV": "production",
+        "WEB_ORIGIN": "https://REPLACE_WITH_WEB_ORIGIN",
+        "SHORT_URL_BASE": "https://REPLACE_WITH_SHORT_URL_BASE",
+      },
+      "ratelimits": [
+        {
+          "name": "WRITE_RATE_LIMITER",
+          "namespace_id": "2001",
+          "simple": { "limit": 20, "period": 60 },
+        },
+        {
+          "name": "READ_RATE_LIMITER",
+          "namespace_id": "2002",
+          "simple": { "limit": 120, "period": 60 },
+        },
+        {
+          "name": "AUTH_RATE_LIMITER",
+          "namespace_id": "2003",
+          "simple": { "limit": 10, "period": 60 },
+        },
+      ],
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "REPLACE_WITH_PRODUCTION_HYPERDRIVE_ID" }],
+    },
+  },
+}

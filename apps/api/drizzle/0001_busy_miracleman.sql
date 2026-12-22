@@ -1,0 +1,2 @@
+ALTER TABLE "auth_sessions" ADD COLUMN "device_label" text DEFAULT 'Unknown device' NOT NULL;--> statement-breakpoint
+ALTER TABLE "auth_sessions" ADD CONSTRAINT "auth_sessions_device_label_length_check" CHECK (char_length("auth_sessions"."device_label") <= 100);

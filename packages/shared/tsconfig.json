@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // DOM is included only for the universal URL global used by validation.
+    "lib": ["ES2022", "DOM"]
+  },
+  "include": ["src", "test"]
+}
